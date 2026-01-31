@@ -1,0 +1,395 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: white;
+}
+.header{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    text-align: center;
+    padding: 5px 15px;
+}
+.first{
+    justify-content: space-between;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    padding: 15px 15px;
+    width: 85%;
+    text-align: center;
+    margin: 0 auto;
+}
+.first img{
+    width: 200px;
+}
+.first input{
+    width: 65%;
+    height: 45px;
+    border-radius: 3px;
+    border: none;
+    background-color: #efefef;
+    padding: 5px 15px;
+    font-size: 1em;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.first h1{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 23px;
+    cursor: pointer;
+}
+.first h1:hover{
+    color: rgb(0, 110, 255);
+}
+.line{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #efefef;
+    height: 2px;
+    margin: 0 auto;
+}
+.nav{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.nav a{
+    text-decoration: none;
+    color: black;
+    font-size: 1.2em;
+}
+.nav a:hover{
+    color: rgb(0, 110, 255);
+}
+.images{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.imgs{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    gap: 25px;
+    margin: 0 auto;
+    width: 85%;
+    flex-wrap: wrap;
+}
+.imgs img{
+    width: 240px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.imgs img:hover{
+    transform: scale(1.1);
+}
+@media screen and (max-width: 1500px){
+    .imgs img{
+        width: 170px;
+    }
+    .imageandtext{
+        flex-wrap: wrap;
+    }
+}
+.blue{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    background-color: rgb(0, 110, 255);
+}
+.blue video{
+    padding: 15px 15px;
+    width: 65%;
+    transition: 0.3s ease;
+}
+.blue video:hover{
+    cursor: pointer;
+}
+.blue h1{
+    color: white;
+    font-size: 370%;
+    padding: 5px 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.blue p{
+    color: white;
+    padding: 5px 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.2em;
+}
+.blackandblue{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    gap: 10%;
+}
+.black{
+    width: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(26, 26, 26);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.black img{
+    width: 400px;
+    padding: 15px 15px;
+}
+.black h1{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+    font-size: 300%;
+}
+.bluee{
+    width: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(0, 110, 255);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.bluee img{
+    width: 400px;
+    padding: 15px 15px;
+}
+.bluee h1{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+    font-size: 300%;
+}
+.black:hover{
+    transform: scale(1.1);
+}
+.bluee:hover{
+    transform: scale(1.1);
+}
+.clothes{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.cloth{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 300px;
+    margin: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.cloth img{
+    width: 300px;
+    height: 430px;
+}
+.cloth h2{
+    padding: 5px 15px;
+}
+.cloth h3{
+    padding: 5px 15px;
+}
+.cloth h4{
+    padding: 5px 15px;
+}
+.cloth:hover{
+    transform: scale(1.1);
+}
+.imgss{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.imgss img{
+    width: 450px;
+}
+.bluething{
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 15px;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    gap: 20px;
+    height: 140px;
+    background-color: rgb(0, 110, 255);
+}
+.bluething h1{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 3em;
+}
+.bluething button{
+    padding: 5px 15px;
+    border: none;
+    background-color: white;
+    cursor: pointer;
+    font-size: 1.2em;
+    text-decoration: bold;
+    font-weight: 600;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.bluething button:hover{
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 110, 255);
+}
+footer{
+    background-color: rgb(26, 26, 26);
+    color: white;
+    padding: 60px 0 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 50px;
+}
+.footer-content{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    width: 85%;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #444;
+}
+.footer-section{
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+.footer-section h3{
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+.footer-section a{
+    color: #bbb;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+.footer-section a:hover{
+    color: rgb(0, 110, 255);
+}
+.app-buttons button{
+    padding: 10px 20px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+.app-buttons button:hover{
+    background-color: rgb(0, 110, 255);
+}
+.footer-bottom{
+    text-align: center;
+    padding-top: 20px;
+    color: #777;
+}
+.burger {
+    display: none;
+    cursor: pointer;
+}
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: black;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+@media screen and (max-width: 1024px) {
+    .first {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .first input {
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .burger {
+        display: block;
+        z-index: 1001;
+    }
+    .nav {
+        position: fixed;
+        right: -100%;
+        top: 0;
+        height: 100vh;
+        background-color: white;
+        flex-direction: column;
+        width: 60%;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-top: 100px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        gap: 30px;
+    }
+    .nav.active {
+        right: 0;
+    }
+    .toggle .line1 {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .toggle .line2 {
+        opacity: 0;
+    }
+    .toggle .line3 {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+    .blackandblue {
+        flex-direction: column;
+        gap: 20px;
+        width: 90%;
+    }
+    .black, .bluee {
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+    }
+    .black img, .bluee img {
+        width: 80%;
+        max-width: 300px;
+    }
+    .black h1, .bluee h1 {
+        font-size: 200%;
+        padding-bottom: 20px;
+    }
+    .blue {
+        flex-direction: column;
+        text-align: center;
+    }
+    .blue video {
+        width: 100%;
+    }
+    .bluething {
+        flex-direction: column;
+        height: auto;
+        padding: 30px;
+        text-align: center;
+    }
+}

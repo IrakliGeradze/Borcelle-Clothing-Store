@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borcelle - Create Account</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .header{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            text-align: center;
+            padding: 5px 15px;
+        }
+        .first{
+            justify-content: space-between;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            padding: 15px 15px;
+            width: 85%;
+            text-align: center;
+            margin: 0 auto;
+        }
+        .first img{
+            width: 200px;
+        }
+        .first input{
+            width: 65%;
+            height: 45px;
+            border-radius: 3px;
+            border: none;
+            background-color: #efefef;
+            padding: 5px 15px;
+            font-size: 1em;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .first h1{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 23px;
+            cursor: pointer;
+        }
+        .first h1:hover{
+            color: rgb(0, 110, 255);
+        }
+        .line{
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: #efefef;
+            height: 2px;
+            margin: 0 auto;
+        }
+        .nav{
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .nav a{
+            text-decoration: none;
+            color: black;
+            font-size: 1.2em;
+        }
+        .nav a:hover{
+            color: rgb(0, 110, 255);
+        }
+        footer{
+            background-color: rgb(26, 26, 26);
+            color: white;
+            padding: 60px 0 20px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 50px;
+        }
+        .footer-content{
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            width: 85%;
+            margin: 0 auto;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #444;
+        }
+        .footer-section{
+            display: flex;
+            flex-direction: column;
+            margin: 10px;
+        }
+        .footer-section h3{
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        .footer-section a{
+            color: #bbb;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .footer-section a:hover{
+            color: rgb(0, 110, 255);
+        }
+        .app-buttons button{
+            padding: 10px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .app-buttons button:hover{
+            background-color: rgb(0, 110, 255);
+        }
+        .footer-bottom{
+            text-align: center;
+            padding-top: 20px;
+            color: #777;
+        }
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .signin-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .signin-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .signin-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .signin-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(0, 110, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+        .signin-container button:hover {
+            background-color: #0056b3;
+        }
+        .cart-sidebar { 
+            position: fixed; 
+            top: 0; 
+            right: -400px; 
+            width: 400px; 
+            height: 100%; 
+            background-color: white; 
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5); 
+            transition: right 0.3s ease; 
+            z-index: 2000; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 20px; 
+        }
+        .cart-sidebar.active { 
+            right: 0; 
+        }
+        .cart-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid #ddd; 
+            padding-bottom: 10px; 
+            margin-bottom: 20px; 
+        }
+        .cart-header h2 { 
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+        }
+        .close-cart {
+            cursor: pointer; 
+            font-size: 1.5rem; 
+            background: none; 
+            border: none; 
+        }
+        .cart-items { 
+            flex-grow: 1; 
+            overflow-y: auto; 
+        }
+        .cart-item { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 15px; 
+            border-bottom: 1px solid #eee; 
+            padding-bottom: 10px; 
+        }
+        .cart-item img { 
+            width: 60px; 
+            height: 60px; 
+            object-fit: cover; 
+            margin-right: 10px; 
+        }
+        .cart-item-details { 
+            flex-grow: 1; 
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+        }
+        .cart-item-details h4 { 
+            font-size: 1rem; 
+            margin-bottom: 5px; 
+        }
+        .cart-item-details p { 
+            font-size: 0.9rem; 
+            color: #555; 
+        }
+        .remove-item-btn { 
+            background-color: #ff4444; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 3px; 
+            cursor: pointer; 
+            font-size: 0.8rem; 
+        }
+        .cart-footer { 
+            border-top: 1px solid #ddd; 
+            padding-top: 20px; 
+            text-align: center; 
+        }
+        .checkout-btn { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: rgb(0, 110, 255); 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1.1em;
+            margin-bottom: 10px; 
+        }
+        .overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+            z-index: 1999; 
+            display: none; 
+        }
+        .overlay.active { 
+            display: block; 
+        }
+        .add-to-cart-btn {
+            display: block; 
+            width: 100%; 
+            padding: 10px; 
+            background-color: rgb(0, 110, 255); 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            margin-top: 10px; 
+            cursor: pointer; 
+            font-family: inherit; 
+            transition: background-color 0.3s; 
+        }
+        .add-to-cart-btn:hover { 
+            background-color: #0056b3; 
+        }
+    </style>
+    <link rel="icon" href="icon.png">
+</head>
+<body>
+    <header>
+        <div class="first">
+            <img style="cursor: pointer;" onclick="window.location.href='index.html'" src="images/icon.png" alt="">
+            <input type="text" placeholder="Search for products or bands">
+            <h1 id="signInLink">Sign In</h1>
+            <div class="burger" onclick="toggleMenu()">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+        <div class="line"></div>
+        <br>
+        <div class="nav">
+            <a href="clearance.html">Fits</a>
+            <a href="new.html">New</a>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="shoes.html">Shoes</a>
+            <a href="bags.html">Bags & Accessories</a>
+            <a href="beauty.html">Beauty</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="toggleCart(); return false;">Cart</a>
+        </div>
+    </header>
+    <main>
+        <div class="signin-container">
+            <h2>Create Account</h2>
+            <form id="createAccountForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">Already have an account? <a href="signin.html" style="color: rgb(0, 110, 255); text-decoration: none;">Sign In</a></p>
+        </div>
+    </main>
+    <div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">Checkout</button>
+            <button class="add-to-cart-btn" style="background-color: #444;" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clothes</h3>
+                <a href="clearance.html">Fits</a>
+                <a href="new.html">New</a>
+                <a href="women.html">Women</a>
+                <a href="men.html">Men</a>
+            </div>
+            <div class="footer-section">
+                <h3>More</h3>
+                <a href="shoes.html">Shoes</a>
+                <a href="bags.html">Bags & Accessories</a>
+                <a href="shop.html">Shop</a>
+            </div>
+            <div class="footer-section">
+                <h3>Get Our App</h3>
+                <div class="app-buttons">
+                    <button>App Store</button>
+                    <button>Google Play</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Borcelle. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('.nav');
+            const burger = document.querySelector('.burger');
+            nav.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        }
+
+        function toggleCart(forceOpen = null) {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            if (forceOpen === true) {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            } else if (forceOpen === false) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            } else {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+            if (sidebar.classList.contains('active')) {
+                renderCart();
+            }
+        }
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; margin-top: 20px;">Your cart is empty.</p>';
+                return;
+            }
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="cart-item-details">
+                        <h4>${item.title}</h4>
+                        <p>${item.price}</p>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeFromCart(${index})">Remove</button>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+        function clearCart() {
+            localStorage.removeItem('cart');
+            renderCart();
+        }
+
+        document.getElementById('createAccountForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            if (username) {
+                localStorage.setItem('username', username);
+                localStorage.setItem('email', email);
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const username = localStorage.getItem('username');
+            const signInLink = document.getElementById('signInLink');
+            if (username) {
+                signInLink.textContent = username;
+                signInLink.style.cursor = 'pointer';
+                signInLink.onclick = () => window.location.href = 'profile.html';
+
+                const signOutBtn = document.createElement('h1');
+                signOutBtn.textContent = 'Sign Out';
+                signOutBtn.onclick = () => {
+                    localStorage.removeItem('username');
+                    window.location.reload();
+                };
+                signInLink.parentNode.insertBefore(signOutBtn, signInLink.nextSibling);
+            } else {
+                signInLink.onclick = () => window.location.href = 'signin.html';
+            }
+
+            const headerSearchInput = document.querySelector('.first input[type="text"]');
+            if (headerSearchInput) {
+                headerSearchInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        const val = e.target.value.trim();
+                        if (val) {
+                            window.location.href = `shop.html?search=${encodeURIComponent(val)}`;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

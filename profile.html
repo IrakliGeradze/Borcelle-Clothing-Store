@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borcelle</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .header{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            text-align: center;
+            padding: 5px 15px;
+        }
+        .first{
+            justify-content: space-between;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            padding: 15px 15px;
+            width: 85%;
+            text-align: center;
+            margin: 0 auto;
+        }
+        .first img{
+            width: 200px;
+        }
+        .first input{
+            width: 65%;
+            height: 45px;
+            border-radius: 3px;
+            border: none;
+            background-color: #efefef;
+            padding: 5px 15px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        .first h1{
+            font-size: 23px;
+            cursor: pointer;
+        }
+        .first h1:hover{
+            color: rgb(0, 110, 255);
+        }
+        .line{
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: #efefef;
+            height: 2px;
+            margin: 0 auto;
+        }
+        .nav{
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            font-family: inherit;
+        }
+        .nav a{
+            text-decoration: none;
+            color: black;
+            font-size: 1.2em;
+        }
+        .nav a:hover{
+            color: rgb(0, 110, 255);
+        }
+        footer{
+            background-color: rgb(26, 26, 26);
+            color: white;
+            padding: 60px 0 20px;
+            font-family: inherit;
+            margin-top: 50px;
+        }
+        .footer-content{
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            width: 85%;
+            margin: 0 auto;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #444;
+        }
+        .footer-section{
+            display: flex;
+            flex-direction: column;
+            margin: 10px;
+        }
+        .footer-section h3{
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        .footer-section a{
+            color: #bbb;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .footer-section a:hover{
+            color: rgb(0, 110, 255);
+        }
+        .app-buttons button{
+            padding: 10px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .app-buttons button:hover{
+            background-color: rgb(0, 110, 255);
+        }
+        .footer-bottom{
+            text-align: center;
+            padding-top: 20px;
+            color: #777;
+        }
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .profile-container {
+            width: 85%;
+            margin: 50px auto;
+        }
+        .profile-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .profile-content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .account-details, .order-history {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+        .account-details h2, .order-history h2 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .account-details form {
+            display: flex;
+            flex-direction: column;
+        }
+        .account-details label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .account-details input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1em;
+        }
+        .account-details button {
+            padding: 10px;
+            background-color: rgb(0, 110, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+        .account-details button:hover {
+            background-color: #0056b3;
+        }
+        .order-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        .order-products {
+            margin-left: 10px;
+        }
+        .order-product {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .order-total {
+            text-align: right;
+            margin-top: 10px;
+            font-weight: bold;
+            color: rgb(0, 110, 255);
+        }
+        .view-details-btn {
+            background-color: transparent;
+            border: 1px solid rgb(0, 110, 255);
+            color: rgb(0, 110, 255);
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .view-details-btn:hover {
+            background-color: rgb(0, 110, 255);
+            color: white;
+        }
+        .tracking-modal {
+            display: none;
+            position: fixed;
+            z-index: 2001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .tracking-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            font-family: inherit;
+            position: relative;
+        }
+        .close-tracking {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            position: relative;
+        }
+        .tracking-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .step-label {
+            font-size: 0.9em;
+            color: #555;
+        }
+        .tracking-step.active .step-icon {
+            background-color: rgb(0, 110, 255);
+        }
+        .tracking-step.active .step-label {
+            color: black;
+            font-weight: bold;
+        }
+        .progress-bar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #ddd;
+            z-index: 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: rgb(0, 110, 255);
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .cart-sidebar.active {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .cart-header h2 {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+        }
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .cart-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .cart-item-details p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .remove-item-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .cart-footer {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            text-align: center;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(0, 110, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        .overlay.active {
+            display: block;
+        }
+        .add-to-cart-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: rgb(0, 110, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #0056b3;
+        }
+        @media screen and (max-width: 1024px) {
+            .first {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .first input {
+                order: 3;
+                width: 100%;
+                margin-top: 10px;
+            }
+            .burger {
+                display: block;
+                z-index: 1001;
+            }
+            .nav {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                width: 60%;
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding-top: 100px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                z-index: 1000;
+                gap: 30px;
+            }
+            .nav.active {
+                right: 0;
+            }
+            .toggle .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .toggle .line2 {
+                opacity: 0;
+            }
+            .toggle .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+    </style>
+    <link rel="icon" href="icon.png">
+</head>
+<body>
+    <header>
+        <div class="first">
+            <img style="cursor: pointer;" onclick="window.location.href='index.html'" src="images/icon.png" alt="">
+            <input type="text" placeholder="Search for products or bands">
+            <h1 id="signInLink">Sign In</h1>
+            <div class="burger" onclick="toggleMenu()">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+        <div class="line"></div>
+        <br>
+        <div class="nav">
+            <a href="clearance.html">Fits</a>
+            <a href="new.html">New</a>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="shoes.html">Shoes</a>
+            <a href="bags.html">Bags & Accessories</a>
+            <a href="beauty.html">Beauty</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="toggleCart(); return false;">Cart</a>
+        </div>
+    </header>
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>My Profile</h1>
+            </div>
+            <div class="profile-content">
+                <div class="account-details">
+                    <h2>Account Details</h2>
+                    <form id="updateProfileForm">
+                        <label for="profileUsername">Username</label>
+                        <input type="text" id="profileUsername" required>
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" placeholder="No email saved">
+                        <button type="submit">Update Details</button>
+                    </form>
+                </div>
+                <div class="order-history">
+                    <h2>Order History</h2>
+                    <div id="ordersList">
+                        <p>No orders found.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="trackingModal" class="tracking-modal">
+            <div class="tracking-content">
+                <span class="close-tracking" onclick="closeTrackingModal()">&times;</span>
+                <h2 style="text-align: center;">Order Tracking</h2>
+                <p id="trackingOrderId" style="text-align: center; color: #777; margin-top: 5px;"></p>
+                <div class="tracking-steps">
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <div class="tracking-step active">
+                        <div class="step-icon">1</div>
+                        <div class="step-label">Packing</div>
+                    </div>
+                    <div class="tracking-step active">
+                        <div class="step-icon">2</div>
+                        <div class="step-label">Transit to Airport</div>
+                    </div>
+                    <div class="tracking-step active">
+                        <div class="step-icon">3</div>
+                        <div class="step-label">In Airplane</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon">4</div>
+                        <div class="step-label">Local Facility</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon">5</div>
+                        <div class="step-label">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer"></div>
+            <div class="cart-footer">
+                <button class="checkout-btn" onclick="window.location.href='checkout.html'">Checkout</button>
+                <button class="add-to-cart-btn" style="background-color: #444;" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clothes</h3>
+                <a href="clearance.html">Fits</a>
+                <a href="new.html">New</a>
+                <a href="women.html">Women</a>
+                <a href="men.html">Men</a>
+            </div>
+            <div class="footer-section">
+                <h3>More</h3>
+                <a href="shoes.html">Shoes</a>
+                <a href="bags.html">Bags & Accessories</a>
+                <a href="shop.html">Shop</a>
+            </div>
+            <div class="footer-section">
+                <h3>Get Our App</h3>
+                <div class="app-buttons">
+                    <button>App Store</button>
+                    <button>Google Play</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Borcelle. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('.nav');
+            const burger = document.querySelector('.burger');
+            nav.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        }
+        function toggleCart(forceOpen = null) {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            if (forceOpen === true) {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            } else if (forceOpen === false) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            } else {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+            if (sidebar.classList.contains('active')) {
+                renderCart();
+            }
+        }
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; margin-top: 20px;">Your cart is empty.</p>';
+                return;
+            }
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="cart-item-details">
+                        <h4>${item.title}</h4>
+                        <p>${item.price}</p>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeFromCart(${index})">Remove</button>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+        function clearCart() {
+            localStorage.removeItem('cart');
+            renderCart();
+        }
+
+        function openTrackingModal(orderId) {
+            document.getElementById('trackingOrderId').textContent = 'Order #' + orderId;
+            document.getElementById('trackingModal').style.display = 'block';
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('trackingModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('trackingModal');
+            if (event.target == modal) {
+                closeTrackingModal();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const username = localStorage.getItem('username');
+            const email = localStorage.getItem('email');
+            const signInLink = document.getElementById('signInLink');
+            if (username) {
+                signInLink.textContent = username;
+                signInLink.style.cursor = 'pointer';
+                signInLink.onclick = () => window.location.href = 'profile.html';
+
+                const signOutBtn = document.createElement('h1');
+                signOutBtn.textContent = 'Sign Out';
+                signOutBtn.onclick = () => {
+                    localStorage.removeItem('username');
+                    window.location.reload();
+                };
+                signInLink.parentNode.insertBefore(signOutBtn, signInLink.nextSibling);
+            } else {
+                signInLink.onclick = () => window.location.href = 'signin.html';
+                window.location.href = 'signin.html';
+            }
+
+            const headerSearchInput = document.querySelector('.first input[type="text"]');
+            if (headerSearchInput) {
+                headerSearchInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        const val = e.target.value.trim();
+                        if (val) {
+                            window.location.href = `shop.html?search=${encodeURIComponent(val)}`;
+                        }
+                    }
+                });
+            }
+
+            if (username) document.getElementById('profileUsername').value = username;
+            if (email) document.getElementById('profileEmail').value = email;
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const ordersList = document.getElementById('ordersList');
+            
+            if (orders.length > 0) {
+                ordersList.innerHTML = '';
+                orders.reverse().forEach(order => {
+                    const orderDiv = document.createElement('div');
+                    orderDiv.className = 'order-item';
+                    
+                    let productsHtml = '';
+                    order.items.forEach(item => {
+                        productsHtml += `
+                            <div class="order-product">
+                                <span>${item.title}</span>
+                                <span>${item.price}</span>
+                            </div>
+                        `;
+                    });
+
+                    orderDiv.innerHTML = `
+                        <div class="order-header">
+                            <span>Date: ${order.date}</span>
+                            <span>ID: #${order.id}</span>
+                        </div>
+                        <div class="order-products">
+                            ${productsHtml}
+                        </div>
+                        <div class="order-total">
+                            Total: ${order.total}
+                        </div>
+                        <div style="text-align: right;">
+                            <button class="view-details-btn" onclick="openTrackingModal('${order.id}')">View More Details</button>
+                        </div>
+                    `;
+                    ordersList.appendChild(orderDiv);
+                });
+            }
+        });
+        document.getElementById('updateProfileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newUsername = document.getElementById('profileUsername').value;
+            const newEmail = document.getElementById('profileEmail').value;
+
+            if (newUsername) {
+                localStorage.setItem('username', newUsername);
+                localStorage.setItem('email', newEmail);
+                alert('Profile updated successfully!');
+                window.location.reload();
+            }
+        });
+    </script>
+</body>
+</html>
